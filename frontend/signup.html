@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveHUB - Sign Up</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #f1f5f9, var(--bg-dark));
+            padding: 1.5rem;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 1.5rem;
+        }
+
+        .brand-logo {
+            margin: 0 auto 0.5rem;
+            width: 40px;
+            height: 40px;
+        }
+
+
+
+        .form-control.search-input {
+            padding-left: 3.75rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: black !important;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Custom Role Selector */
+        .role-selector {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 4px;
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .role-option {
+            flex: 1;
+        }
+
+        .role-option input {
+            display: none;
+        }
+
+        .role-option label {
+            display: block;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .role-option input:checked+label {
+            color: white;
+            background: var(--accent-color);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="animusCanvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></canvas>
+
+    <div class="glass-card signup-card text-center position-relative">
+        <a href="index.html" class="position-absolute d-flex align-items-center justify-content-center" style="top: 1.5rem; left: 1.5rem; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.04); color: #64748b; transition: all 0.2s; text-decoration: none;" onmouseover="this.style.background='rgba(0,0,0,0.08)'; this.style.color='#2563eb';" onmouseout="this.style.background='rgba(0,0,0,0.04)'; this.style.color='#64748b';">
+            <i data-lucide="arrow-left" size="20"></i>
+        </a>
+        <div class="brand-logo">
+            <i data-lucide="user-plus" class="text-indigo-400" size="24"></i>
+        </div>
+        <h2 class="h4 fw-bold mb-1">Create Account</h2>
+        <p class="text-secondary mb-2 text-sm">Join DriveHUB as a Student or Instructor.</p>
+
+        <form id="signupForm" class="text-start">
+            <div id="errorAlert" class="alert alert-danger d-none py-2 text-sm" role="alert"></div>
+            <div id="successAlert" class="alert alert-success d-none py-2 text-sm" role="alert"></div>
+
+            <div class="mb-3 text-center">
+                <label class="form-label text-xs fw-bold uppercase tracking-widest text-secondary mb-2 d-block">I am
+                    a</label>
+                <div class="role-selector">
+                    <div class="role-option">
+                        <input type="radio" name="role" id="roleStudent" value="STUDENT" checked>
+                        <label for="roleStudent">Student</label>
+                    </div>
+                    <div class="role-option">
+                        <input type="radio" name="role" id="roleInstructor" value="INSTRUCTOR">
+                        <label for="roleInstructor">Instructor</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-2 position-relative">
+                <i data-lucide="user" size="18" class="input-icon"></i>
+                <input type="text" id="fullName" class="form-control search-input" placeholder="Full Name" required>
+            </div>
+
+            <div class="mb-2 position-relative">
+                <i data-lucide="mail" size="18" class="input-icon"></i>
+                <input type="email" id="email" class="form-control search-input" placeholder="Email Address" required>
+            </div>
+
+            <div class="mb-2 position-relative">
+                <i data-lucide="phone" size="18" class="input-icon"></i>
+                <input type="tel" id="phone" class="form-control search-input" placeholder="Phone Number" required>
+            </div>
+
+            <div class="mb-2 position-relative">
+                <i data-lucide="lock" size="18" class="input-icon"></i>
+                <input type="password" id="password" class="form-control search-input" placeholder="Create Password"
+                    required>
+            </div>
+
+            <button type="submit" class="btn btn-primary-modern w-100 justify-content-center mb-2">
+                Create Account <i data-lucide="check" size="18" class="ms-1"></i>
+            </button>
+
+            <p class="text-center text-sm text-secondary m-0">
+                Already have an account? <a href="login.html"
+                    class="text-indigo-400 text-decoration-none fw-semibold">Login</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        lucide.createIcons();
+
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+
+            const errorAlert = document.getElementById('errorAlert');
+            const successAlert = document.getElementById('successAlert');
+
+            errorAlert.classList.add('d-none');
+            successAlert.classList.add('d-none');
+
+            try {
+                const res = await fetch('http://localhost:8080/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ role, fullName, email, phone, password })
+                });
+
+                const text = await res.text();
+
+                if (res.ok) {
+                    successAlert.textContent = text + '. Redirecting to login...';
+                    successAlert.classList.remove('d-none');
+                    setTimeout(() => window.location.href = 'login.html', 2000);
+                } else {
+                    errorAlert.textContent = text || 'Failed to sign up';
+                    errorAlert.classList.remove('d-none');
+                }
+            } catch (err) {
+                errorAlert.textContent = 'Connection error';
+                errorAlert.classList.remove('d-none');
+            }
+        });
+
+        // Animus Background Effect
+        const canvas = document.getElementById('animusCanvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 12000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                let color = 'rgba(13, 110, 253, 0.7)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                        ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = 'rgba(13, 110, 253,' + opacityValue * 0.4 + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+
+</html>
+
+</html>

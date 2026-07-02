@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveHUB - Start Your Driving Journey Today</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/landing.css" rel="stylesheet">
+</head>
+
+<body class="landing-page" style="background: #ffffff;">
+    <canvas id="animusCanvas"
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom fixed-top py-3 transition-all" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="#">
+                <i data-lucide="car-front" class="text-primary" size="28"></i>
+                DriveHUB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-2">
+                    <li class="nav-item"><a class="nav-link nav-glass-btn active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-glass-btn" href="#packages">Course Packages</a></li>
+                    <li class="nav-item"><a class="nav-link nav-glass-btn" href="#instructors">Instructors</a></li>
+                    <li class="nav-item"><a class="nav-link nav-glass-btn" href="#fleet">Vehicles</a></li>
+                    <li class="nav-item"><a class="nav-link nav-glass-btn" href="#contact">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    <a href="login.html" class="btn btn-outline-dark px-4 py-2 rounded-pill fw-medium">Login</a>
+                    <a href="signup.html" class="btn btn-primary px-4 py-2 rounded-pill fw-medium">Enroll</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section pt-5 pb-2 mt-5">
+        <div class="container mt-2">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span
+                        class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3 fw-medium d-inline-flex align-items-center gap-2">
+                        <i data-lucide="check-circle-2" size="16"></i> Licensed Driving Academy
+                    </span>
+                    <h1 class="display-4 fw-bolder text-dark mb-4 lh-sm">
+                        Start Your Driving Journey Today
+                    </h1>
+                    <p class="lead text-secondary mb-5 fs-6 lh-lg pe-lg-5">
+                        Professional instructors, flexible scheduling, and modern vehicles to help you get your license
+                        safely and confidently. Join thousands of successful students.
+                    </p>
+                    <div class="d-flex justify-content-center">
+                        <a href="signup.html" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold">Enroll
+                            Now</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 position-relative">
+                    <div class="hero-img-wrapper">
+                        <img src="images/hero-driving.jpg" class="img-fluid rounded-5 shadow-lg object-fit-cover w-100"
+                            style="height: 500px;" alt="Student driving car with instructor">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section pt-4 pb-5 mb-0">
+        <div class="container">
+            <hr class="text-secondary opacity-25 mb-5 mt-0">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold text-dark mb-0">Why Choose Us</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div
+                        class="feature-card bg-white rounded-4 p-4 shadow-sm h-100 border-0 transition-hover text-center">
+                        <div class="icon-box bg-primary-subtle text-primary rounded-circle mb-4 d-inline-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            <i data-lucide="users" size="24"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Expert Instructors</h5>
+                        <p class="text-secondary mb-0 fs-7">Certified professionals with years of teaching experience.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div
+                        class="feature-card bg-white rounded-4 p-4 shadow-sm h-100 border-0 transition-hover text-center">
+                        <div class="icon-box bg-primary-subtle text-primary rounded-circle mb-4 d-inline-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            <i data-lucide="calendar" size="24"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Flexible Scheduling</h5>
+                        <p class="text-secondary mb-0 fs-7">Book lessons that fit your busy lifestyle anytime.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div
+                        class="feature-card bg-white rounded-4 p-4 shadow-sm h-100 border-0 transition-hover text-center">
+                        <div class="icon-box bg-primary-subtle text-primary rounded-circle mb-4 d-inline-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            <i data-lucide="car" size="24"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Modern Fleet</h5>
+                        <p class="text-secondary mb-0 fs-7">Learn in latest vehicles equipped with dual controls.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div
+                        class="feature-card bg-white rounded-4 p-4 shadow-sm h-100 border-0 transition-hover text-center">
+                        <div class="icon-box bg-primary-subtle text-primary rounded-circle mb-4 d-inline-flex align-items-center justify-content-center"
+                            style="width: 50px; height: 50px;">
+                            <i data-lucide="credit-card" size="24"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Easy Payments</h5>
+                        <p class="text-secondary mb-0 fs-7">Simple billing with support for all major payment methods.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages-section pt-2 pb-5">
+        <div class="container">
+            <hr class="text-secondary opacity-25 mb-5 mt-0">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6 mb-3">Find Your Perfect Package</h2>
+                <p class="text-secondary">Competitive pricing tailored to your learning pace.</p>
+            </div>
+
+            <div class="row g-4 align-items-center justify-content-center" id="packages-container">
+                <!-- Packages will be loaded dynamically via Javascript -->
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading packages...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Section -->
+    <section id="instructors" class="instructors-section pt-2 pb-5">
+        <div class="container">
+            <hr class="text-secondary opacity-25 mb-5 mt-0">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h2 class="fw-bold display-6 mb-2">Learn from the Best</h2>
+                    <p class="text-secondary m-0">Our instructors are highly rated, patient, and dedicated to your
+                        success.</p>
+                </div>
+                <a href="#instructors"
+                    class="text-primary text-decoration-none fw-semibold d-none d-md-inline-flex align-items-center gap-1 hover-gap">View
+                    all Instructors <i data-lucide="arrow-right" size="16"></i></a>
+            </div>
+
+            <div class="row g-4" id="instructors-container">
+                <!-- Instructors will be loaded dynamically via Javascript -->
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading instructors...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet / Vehicles Section -->
+    <section id="fleet" class="fleet-section pt-2 pb-5">
+        <div class="container">
+            <hr class="text-secondary opacity-25 mb-5 mt-0">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h2 class="fw-bold display-6 mb-2">Our Modern Fleet</h2>
+                    <p class="text-secondary m-0">Learn safely in our fully equipped, dual-controlled modern vehicles.
+                    </p>
+                </div>
+                <a href="#fleet"
+                    class="text-primary text-decoration-none fw-semibold d-none d-md-inline-flex align-items-center gap-1 hover-gap">View
+                    all Vehicles <i data-lucide="arrow-right" size="16"></i></a>
+            </div>
+
+            <div class="row g-4" id="fleet-container">
+                <!-- Vehicles will be loaded dynamically via Javascript -->
+                <div class="col-12 text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading vehicles...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section pt-2 pb-5 mb-0">
+        <div class="container">
+            <hr class="text-secondary opacity-25 mb-5 mt-0">
+            <div class="bg-primary rounded-5 p-5 text-center text-white shadow-lg mx-auto position-relative overflow-hidden"
+                style="max-width: 1000px;">
+                <div class="position-relative z-1 py-4">
+                    <h2 class="display-4 fw-bolder mb-3">Ready to get on the road?</h2>
+                    <p class="lead text-white-50 mb-5 mx-auto" style="max-width: 600px;">Start your journey with
+                        DriveHUB today and experience the difference of modern driving education.</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="signup.html"
+                            class="btn btn-light text-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow-sm">Enroll
+                            Now</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-bold">Contact
+                            Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer pt-4 pb-4 border-top bg-white position-relative" style="z-index: 10;">
+        <div class="container mt-2">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark mb-4 fs-4" href="#">
+                        <i data-lucide="car-front" class="text-primary" size="24"></i>
+                        DriveHUB
+                    </a>
+                    <p class="text-secondary small lh-lg mb-4 pe-lg-4">Driving the future of driver education with
+                        technology and care.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#"
+                            class="btn btn-light rounded-circle icon-btn d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px;"><i data-lucide="facebook" size="18"
+                                class="text-secondary"></i></a>
+                        <a href="#"
+                            class="btn btn-light rounded-circle icon-btn d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px;"><i data-lucide="twitter" size="18"
+                                class="text-secondary"></i></a>
+                        <a href="#"
+                            class="btn btn-light rounded-circle icon-btn d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px;"><i data-lucide="instagram" size="18"
+                                class="text-secondary"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4 ms-auto">
+                    <h6 class="fw-bold mb-4 text-dark">Quick Links</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-3 small">
+                        <li><a href="#home"
+                                class="text-secondary text-decoration-none transition-hover text-dark-hover">Home</a>
+                        </li>
+                        <li><a href="#packages"
+                                class="text-secondary text-decoration-none transition-hover text-dark-hover">Course
+                                Packages</a></li>
+                        <li><a href="#instructors"
+                                class="text-secondary text-decoration-none transition-hover text-dark-hover">Instructors</a>
+                        </li>
+                        <li><a href="#fleet"
+                                class="text-secondary text-decoration-none transition-hover text-dark-hover">Vehicles</a>
+                        </li>
+                        <li><a href="#contact"
+                                class="text-secondary text-decoration-none transition-hover text-dark-hover">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white position-relative border-top py-3 text-center mt-3" style="z-index: 10;">
+            <div class="container">
+                <p class="text-secondary small m-0">&copy; 2026 DriveHUB Driving School Management System. All rights
+                    reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize icons
+        lucide.createIcons()   // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // Scrollspy logic for navbar
+        const sections = document.querySelectorAll('section, footer');
+        const navLinks = document.querySelectorAll('.nav-glass-btn');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fetch Packages from Backend API
+        async function fetchPackages() {
+            try {
+                const response = await fetch('http://localhost:8080/api/packages');
+                if (!response.ok) throw new Error('Failed to fetch packages');
+                const packages = await response.json();
+
+                const container = document.getElementById('packages-container');
+                container.innerHTML = '';
+
+                if (packages.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center text-secondary">No packages currently available.</div>';
+                    return;
+                }
+
+                packages.forEach((pkg, index) => {
+                    const theoryHrsHtml = pkg.theoryHours ? `<li class="d-flex gap-3 align-items-center justify-content-center"><i data-lucide="check-circle" size="20" class="text-primary flex-shrink-0"></i> <span>${pkg.theoryHours} Theory Hours</span></li>` : '';
+                    const practicalHrsHtml = pkg.practicalHours ? `<li class="d-flex gap-3 align-items-center justify-content-center"><i data-lucide="check-circle" size="20" class="text-primary flex-shrink-0"></i> <span>${pkg.practicalHours} Practical Hours</span></li>` : '';
+                    const categoryHtml = pkg.licenseCategory ? `<li class="d-flex gap-3 align-items-center justify-content-center"><i data-lucide="check-circle" size="20" class="text-primary flex-shrink-0"></i> <span>Category: ${pkg.licenseCategory}</span></li>` : '';
+
+                    const listHtml = `<ul class="list-unstyled mb-5 d-flex flex-column gap-3 text-secondary">
+                        ${theoryHrsHtml}
+                        ${practicalHrsHtml}
+                        ${categoryHtml}
+                    </ul>`;
+
+                    html = `
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="package-card bg-white border border-light rounded-4 p-4 p-lg-5 h-100 shadow position-relative text-center" style="transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <h4 class="fw-bold text-dark mb-1">${pkg.name.replace(' (', '<br>(')}</h4>
+                            <p class="text-secondary small mb-4">${pkg.description || 'Comprehensive training package'}</p>
+                            <div class="mb-4 d-flex align-items-baseline justify-content-center gap-2">
+                                <h2 class="fw-bolder text-dark display-4 mb-0">$${pkg.price}</h2>
+                            </div>
+                            ${listHtml}
+                            <a href="signup.html?package=${pkg.id}" class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow-sm">Book Now</a>
+                        </div>
+                    </div>`;
+                    
+                    container.innerHTML += html;
+                });
+            } catch (error) {
+                console.error("Error loading packages", error);
+                document.getElementById('packages-container').innerHTML = '<div class="col-12 text-center text-danger">Failed to load packages. Please check backend API connection.</div>';
+            }
+        }
+
+        async function fetchInstructors() {
+            try {
+                const response = await fetch('http://localhost:8080/api/instructors');
+                if (!response.ok) throw new Error('Failed to fetch instructors');
+                const instructors = await response.json();
+
+                const container = document.getElementById('instructors-container');
+                container.innerHTML = '';
+
+                if (instructors.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center text-secondary">No instructors currently available.</div>';
+                    return;
+                }
+
+                instructors.forEach((inst) => {
+                    const spec = inst.specialization || 'Professional Instructor';
+                    const imgUrl = 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&s=300';
+                    const exp = inst.yearsOfExperience || 5;
+
+                    const html = `
+                    <div class="col-lg-3 col-md-6">
+                        <div class="instructor-card bg-white rounded-4 overflow-hidden shadow-sm h-100 transition-hover border-0">
+                            <img src="${imgUrl}" class="img-fluid w-100 object-fit-cover" style="height: 260px;" alt="${inst.fullName}">
+                            <div class="p-4 text-center">
+                                <h5 class="fw-bold mb-1 text-dark">${inst.fullName}</h5>
+                                <p class="text-secondary text-xs fw-semibold text-uppercase tracking-widest mb-3" style="font-size: 0.7rem; letter-spacing: 1px;">${spec}</p>
+                                <p class="text-secondary small mb-0 fs-7">${exp} years of experience in driving instruction.</p>
+                            </div>
+                        </div>
+                    </div>`;
+                    container.innerHTML += html;
+                });
+            } catch (error) {
+                console.error("Error loading instructors", error);
+                document.getElementById('instructors-container').innerHTML = '<div class="col-12 text-center text-danger">Failed to load instructors. Please check backend API connection.</div>';
+            }
+        }
+
+        async function fetchVehicles() {
+            try {
+                const response = await fetch('http://localhost:8080/api/vehicles');
+                if (!response.ok) throw new Error('Failed to fetch vehicles');
+                const vehicles = await response.json();
+
+                const container = document.getElementById('fleet-container');
+                container.innerHTML = '';
+
+                if (vehicles.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center text-secondary">No vehicles currently available in the fleet.</div>';
+                    return;
+                }
+
+                vehicles.forEach((v, index) => {
+                    let iconName = 'car-front';
+                    let bgStyle = 'background-color: rgba(13, 110, 253, 0.1) !important;';
+                    let iconColor = 'text-primary';
+                    
+                    const type = v.vehicleType || '';
+                    const assignedCat = v.assignedCategory || '';
+
+                    if (assignedCat === 'MOTORCYCLE' || type === 'MOTORCYCLE') {
+                        iconName = 'bike';
+                        bgStyle = 'background-color: rgba(25, 135, 84, 0.1) !important;';
+                        iconColor = 'text-success';
+                    } else if (assignedCat === 'HEAVY_VEHICLE' || type === 'LORRY') {
+                        iconName = 'truck';
+                        bgStyle = 'background-color: rgba(220, 53, 69, 0.1) !important;';
+                        iconColor = 'text-danger';
+                    } else if (assignedCat === 'BUS' || type === 'BUS') {
+                        iconName = 'bus';
+                        bgStyle = 'background-color: rgba(255, 193, 7, 0.1) !important;';
+                        iconColor = 'text-warning';
+                    } else if (type === 'THREE_WHEELER') {
+                        iconName = 'car-front';
+                        bgStyle = 'background-color: rgba(13, 202, 240, 0.1) !important;';
+                        iconColor = 'text-info';
+                    }
+                    
+                    const category = v.assignedCategory || 'General Vehicle';
+                    const year = v.year || 2023;
+
+                    const html = `
+                    <div class="col-lg-3 col-md-6">
+                        <div class="instructor-card bg-light rounded-4 overflow-hidden shadow-sm h-100 transition-hover border border-light-subtle">
+                            <div class="d-flex align-items-center justify-content-center w-100 border-bottom border-light-subtle" style="height: 220px; ${bgStyle}">
+                                <i data-lucide="${iconName}" class="${iconColor}" style="width: 100px; height: 100px; opacity: 0.8;" stroke-width="1.5"></i>
+                            </div>
+                            <div class="p-4 text-center">
+                                <h5 class="fw-bold mb-1 text-dark">${v.make} ${v.model}</h5>
+                                <p class="text-secondary text-xs fw-semibold text-uppercase tracking-widest mb-3" style="font-size: 0.7rem; letter-spacing: 1px;">${category}</p>
+                                <p class="text-secondary small mb-0 fs-7">Model Year: ${year}. Reliable and well-maintained.</p>
+                            </div>
+                        </div>
+                    </div>`;
+                    container.innerHTML += html;
+                });
+                
+                // Initialize new icons
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            } catch (error) {
+                console.error("Error loading vehicles", error);
+                document.getElementById('fleet-container').innerHTML = '<div class="col-12 text-center text-danger">Failed to load vehicles. Please check backend API connection.</div>';
+            }
+        }
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            await fetchPackages();
+            await fetchInstructors();
+            await fetchVehicles();
+            lucide.createIcons();
+        });
+
+        // Animus Background Effect
+        const canvas = document.getElementById('animusCanvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 12000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                let color = 'rgba(13, 110, 253, 0.7)';
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                        ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = 'rgba(13, 110, 253,' + opacityValue * 0.4 + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+
+</html>

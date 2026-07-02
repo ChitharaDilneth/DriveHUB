@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveHUB - Student Management</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+</head>
+
+<body>
+
+    <main class="main-content">
+        <!-- Header will be injected here -->
+
+        <div class="container-fluid p-0">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <h2 class="display-6 fw-bold mb-1 tracking-tight">Student Management</h2>
+                    <p class="text-secondary mb-0">Overview of enrollment trends and performance milestones.</p>
+                </div>
+                <button class="btn-modern btn-primary-modern" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                    <i data-lucide="user-plus" size="18"></i> Enroll New Student
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-5">
+                    <div class="glass-card h-100 d-flex align-items-center justify-content-between p-4" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="stat-icon d-flex align-items-center justify-content-center bg-indigo-500/10 text-indigo-400 m-0" style="width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;">
+                                <i data-lucide="users-2" style="width: 24px; height: 24px;" stroke-width="2.5"></i>
+                            </div>
+                            <p class="mb-0 fw-bold" style="font-size: 0.9rem; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase;">Total Active Students</p>
+                        </div>
+                        <h3 class="m-0 fw-bolder" style="font-size: 2.2rem; color: #0f172a;" id="totalActiveStudents">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="glass-card h-100 d-flex align-items-center justify-content-between p-4" style="border-radius: 20px;">
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="stat-icon d-flex align-items-center justify-content-center bg-emerald-500/10 text-emerald-400 m-0" style="width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;">
+                                <i data-lucide="check-circle-2" style="width: 24px; height: 24px;" stroke-width="2.5"></i>
+                            </div>
+                            <p class="mb-0 fw-bold" style="font-size: 0.9rem; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase;">Courses Completed</p>
+                        </div>
+                        <h3 class="m-0 fw-bolder" style="font-size: 2.2rem; color: #0f172a;" id="coursesCompleted">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="h5 fw-bold mb-0">Student Roster</h4>
+                    <div class="search-wrapper" style="max-width: 300px;">
+                        <i data-lucide="search" class="search-icon" size="18"></i>
+                        <input type="text" class="search-input" placeholder="Search students..." id="studentSearch">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table custom-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Contact</th>
+                                <th>Training Phase</th>
+                                <th>Enrolled</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Data injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Enrollment Modal -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 glass-card p-0 shadow-2xl">
+                <div class="modal-header border-black/10 p-5 pb-4">
+                    <div>
+                        <h4 class="modal-title fw-bold display-6 tracking-tight">Enroll New Student</h4>
+                        <p class="text-secondary text-sm m-0 mt-1">Fill in the details to register a new student.</p>
+                    </div>
+                    <button type="button" class="icon-btn" data-bs-dismiss="modal"><i data-lucide="x"
+                            size="24"></i></button>
+                </div>
+                <form id="enrollStudentForm">
+                    <div class="modal-body p-5 pt-4">
+                        <div style="height: 40vh; overflow-y: auto; overflow-x: hidden; padding-right: 10px; overscroll-behavior: contain;" class="mb-4 custom-scrollbar">
+                            <div class="row g-4">
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Full
+                                    Name</label>
+                                <input type="text" class="search-input" id="fullName" placeholder="e.g. Alice Smith"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">NIC
+                                    Number</label>
+                                <input type="text" class="search-input" id="nic"
+                                    placeholder="987654321V or 199876543210" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Email
+                                    Address</label>
+                                <input type="email" class="search-input" id="email" placeholder="e.g. alice@example.com"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Phone
+                                    Number</label>
+                                <input type="text" class="search-input" id="phone" placeholder="e.g. 07XXXXXXXX"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Date
+                                    of Birth</label>
+                                <input type="date" class="search-input" id="dateOfBirth" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Residential
+                                    Address</label>
+                                <textarea class="search-input" id="address" placeholder="e.g. 123, Main Street, City" rows="2" style="resize: vertical; border-radius: 20px;" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Medical/Fitness Notes</label>
+                                <textarea class="search-input" id="medicalNotes" placeholder="e.g. Normal eyesight, no injuries" rows="2" style="resize: vertical; border-radius: 20px;"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Course
+                                    Package</label>
+                                <select class="search-input form-select" id="packageId" required>
+                                    <option value="">Select Package...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">License Categories</label>
+                                <div class="dropdown">
+                                    <button class="btn search-input form-select text-start" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="stdLicenseCategoryBtn">
+                                        Select Categories
+                                    </button>
+                                    <ul class="dropdown-menu w-100 p-3 shadow-sm border-0" onclick="event.stopPropagation()">
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input std-cat-cb" type="checkbox" value="MOTORCYCLE" id="std_cat_motor">
+                                                <label class="form-check-label" for="std_cat_motor">Motorcycle</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input std-cat-cb" type="checkbox" value="LIGHT_VEHICLE" id="std_cat_light">
+                                                <label class="form-check-label" for="std_cat_light">Light Vehicle</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input std-cat-cb" type="checkbox" value="HEAVY_VEHICLE" id="std_cat_heavy">
+                                                <label class="form-check-label" for="std_cat_heavy">Heavy Vehicle</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input std-cat-cb" type="checkbox" value="BUS" id="std_cat_bus">
+                                                <label class="form-check-label" for="std_cat_bus">Bus</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check">
+                                                <input class="form-check-input std-cat-cb" type="checkbox" value="AUTO_VEHICLE" id="std_cat_auto">
+                                                <label class="form-check-label" for="std_cat_auto">Auto Vehicle</label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Login
+                                    Username</label>
+                                <input type="text" class="search-input" id="stdUsername" placeholder="e.g. john_doe"
+                                    autocomplete="off" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Login
+                                    Password</label>
+                                <input type="password" class="search-input" id="stdPassword" placeholder="••••••••"
+                                    autocomplete="new-password" required>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <button type="button" class="btn-modern btn-outline-modern flex-grow-1 py-3"
+                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn-modern btn-primary-modern flex-grow-1 py-3">Enroll
+                                Student</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div class="modal fade" id="editStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 glass-card p-0 shadow-2xl">
+                <div class="modal-header border-black/10 p-5 pb-4">
+                    <div>
+                        <h4 class="modal-title fw-bold display-6 tracking-tight">Edit Student</h4>
+                        <p class="text-secondary text-sm m-0 mt-1">Update the student's information.</p>
+                    </div>
+                    <button type="button" class="icon-btn" data-bs-dismiss="modal"><i data-lucide="x"
+                            size="24"></i></button>
+                </div>
+                <form id="editStudentForm">
+                    <input type="hidden" id="editStudentId">
+                    <div class="modal-body p-5 pt-4">
+                        <div style="height: 40vh; overflow-y: auto; overflow-x: hidden; padding-right: 10px; overscroll-behavior: contain;" class="mb-4 custom-scrollbar">
+                            <div class="row g-4">
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Full
+                                    Name</label>
+                                <input type="text" class="search-input" id="editFullName" placeholder="e.g. Alice Smith"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">NIC
+                                    Number</label>
+                                <input type="text" class="search-input" id="editNic"
+                                    placeholder="987654321V or 199876543210" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Email
+                                    Address</label>
+                                <input type="email" class="search-input" id="editEmail"
+                                    placeholder="e.g. alice@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Phone
+                                    Number</label>
+                                <input type="text" class="search-input" id="editPhone" placeholder="e.g. 07XXXXXXXX"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Date
+                                    of Birth</label>
+                                <input type="date" class="search-input" id="editDateOfBirth">
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Residential
+                                    Address</label>
+                                <textarea class="search-input" id="editAddress" placeholder="e.g. 123, Main Street, City" rows="2" style="resize: vertical; border-radius: 20px;"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Medical/Fitness Notes</label>
+                                <textarea class="search-input" id="editMedicalNotes" placeholder="e.g. Normal eyesight, no injuries" rows="2" style="resize: vertical; border-radius: 20px;"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Course
+                                    Package</label>
+                                <select class="search-input form-select" id="editPackageId" required>
+                                    <option value="">Select Package...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">License Categories</label>
+                                <div class="dropdown">
+                                    <button class="btn search-input form-select text-start" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="editStdLicenseCategoryBtn">
+                                        Select Categories
+                                    </button>
+                                    <ul class="dropdown-menu w-100 p-3 shadow-sm border-0" onclick="event.stopPropagation()">
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input edit-std-cat-cb" type="checkbox" value="MOTORCYCLE" id="estd_cat_motor">
+                                                <label class="form-check-label" for="estd_cat_motor">Motorcycle</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input edit-std-cat-cb" type="checkbox" value="LIGHT_VEHICLE" id="estd_cat_light">
+                                                <label class="form-check-label" for="estd_cat_light">Light Vehicle</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input edit-std-cat-cb" type="checkbox" value="HEAVY_VEHICLE" id="estd_cat_heavy">
+                                                <label class="form-check-label" for="estd_cat_heavy">Heavy Vehicle</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input edit-std-cat-cb" type="checkbox" value="BUS" id="estd_cat_bus">
+                                                <label class="form-check-label" for="estd_cat_bus">Bus</label>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <div class="form-check">
+                                                <input class="form-check-input edit-std-cat-cb" type="checkbox" value="AUTO_VEHICLE" id="estd_cat_auto">
+                                                <label class="form-check-label" for="estd_cat_auto">Auto Vehicle</label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    class="form-label text-xs fw-bold text-secondary text-uppercase tracking-widest mb-3">Status</label>
+                                <select class="search-input form-select" id="editStatus" required>
+                                    <option value="ACTIVE">Active</option>
+                                    <option value="INACTIVE">Inactive</option>
+                                    <option value="COMPLETED">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <button type="button" class="btn-modern btn-outline-modern flex-grow-1 py-3"
+                                data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn-modern btn-primary-modern flex-grow-1 py-3">Save
+                                Changes</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Progress Modal -->
+    <div class="modal fade" id="updateProgressModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 glass-card p-0 shadow-2xl">
+                <div class="modal-header border-black/10 p-5 pb-4">
+                    <h4 class="modal-title fw-bold">Update Training Phase</h4>
+                    <button type="button" class="icon-btn" data-bs-dismiss="modal"><i data-lucide="x"
+                            size="24"></i></button>
+                </div>
+                <form id="updateProgressForm">
+                    <input type="hidden" id="updStudentId">
+                    <div class="modal-body p-5 pt-4">
+                        <div class="mb-5">
+                            <label class="form-label text-xs fw-bold text-secondary text-uppercase mb-3">Current
+                                Phase</label>
+                            <select class="search-input form-select" id="updPhase" required>
+                                <option value="REGISTRATION">Registration</option>
+                                <option value="MEDICAL_PENDING">Medical Pending</option>
+                                <option value="THEORY_TRAINING">Theory Training</option>
+                                <option value="PRACTICAL_TRAINING">Practical Training</option>
+                                <option value="TRIAL_EXAM">Trial Exam</option>
+                                <option value="LICENSED">Licensed (Completed)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-modern btn-primary-modern w-100 py-3">Update Progress</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let allStudents = [];
+        let allPackages = [];
+
+        function formatLabel(str) {
+            if (!str) return '';
+            return str.split('_').map(word =>
+                word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+            ).join(' ');
+        }
+
+        async function loadStudents() {
+            try {
+                [allStudents, allPackages] = await Promise.all([
+                    api.getStudents(),
+                    api.getPackages()
+                ]);
+                renderStudents(allStudents);
+                populatePackageSelect();
+
+                // Update stats
+                document.getElementById('totalActiveStudents').textContent = allStudents.filter(s => s.status === 'ACTIVE').length;
+                document.getElementById('coursesCompleted').textContent = allStudents.filter(s => s.status === 'COMPLETED').length;
+            } catch (error) {
+                console.error('Error loading students:', error);
+            }
+        }
+
+        function populatePackageSelect() {
+            const select = document.getElementById('packageId');
+            select.innerHTML = '<option value="">Select Package...</option>';
+            allPackages.forEach(p => {
+                select.innerHTML += `<option value="${p.id}">${p.name} ($${p.price})</option>`;
+            });
+        }
+
+        const phases = ['REGISTRATION', 'MEDICAL_PENDING', 'THEORY_TRAINING', 'PRACTICAL_TRAINING', 'TRIAL_EXAM', 'LICENSED'];
+
+        function getProgressPercent(phase) {
+            const index = phases.indexOf(phase);
+            if (index === -1) return 0;
+            return Math.round(((index + 1) / phases.length) * 100);
+        }
+
+        function formatPhase(phase) {
+            if (!phase) return 'Registration';
+            return phase.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function renderStudents(students) {
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+
+            students.forEach(student => {
+                const initials = student.fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const phase = student.trainingPhase || 'REGISTRATION';
+                const progress = getProgressPercent(phase);
+
+                const tr = document.createElement('tr');
+                tr.className = 'cursor-pointer hover-glass';
+                tr.onclick = (e) => {
+                    if (!e.target.closest('button')) {
+                        showProfilePreview('student', student);
+                    }
+                };
+                tr.innerHTML = `
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 d-flex align-items-center justify-center text-xs fw-bold">${initials}</div>
+                            <span class="fw-semibold">${student.fullName}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <p class="m-0 text-sm fw-medium">${student.email || 'No Email'}</p>
+                        <p class="text-xs text-secondary m-0">${student.phone || 'No Phone'}</p>
+                    </td>
+                    <td>
+                        <div class="d-flex justify-content-between mb-1" style="min-width: 150px;">
+                            <span class="text-xs text-secondary fw-bold">${formatPhase(phase)}</span>
+                            <span class="text-xs fw-bold text-indigo-400">${progress}%</span>
+                        </div>
+                        <div class="progress bg-black/5" style="height: 6px; border-radius: 10px;">
+                            <div class="progress-bar bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.4)]" style="width: ${progress}%; border-radius: 10px;"></div>
+                        </div>
+                    </td>
+                    <td>${student.enrolledDate ? new Date(student.enrolledDate).toLocaleDateString() : new Date().toLocaleDateString()}</td>
+                    <td><span class="badge-custom ${student.status === 'ACTIVE' ? 'badge-success' : 'badge-info'} px-3">${student.status}</span></td>
+                    <td class="text-end">
+                        <div class="d-flex justify-content-end gap-2">
+                            <button class="icon-btn text-indigo-400 hover:text-indigo-300" onclick="event.stopPropagation(); editStudent('${student.id}')" title="Edit Student"><i data-lucide="edit-3" size="16"></i></button>
+                            <button class="icon-btn text-emerald-400 hover:text-emerald-300" onclick="event.stopPropagation(); openProgressModal('${student.id}', '${phase}')" title="Update Progress"><i data-lucide="trending-up" size="16"></i></button>
+                            <button class="icon-btn text-rose-500 hover:text-rose-600" onclick="event.stopPropagation(); deleteStudent('${student.id}')"><i data-lucide="trash-2" size="16"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        async function deleteStudent(id) {
+            if (confirm('Are you sure you want to delete this student?')) {
+                try {
+                    await api.deleteStudent(id);
+                    loadStudents();
+                } catch (error) {
+                    console.error('Failed to delete student:', error);
+                    alert('Failed to delete student: ' + error.message);
+                }
+            }
+        }
+
+        document.getElementById('enrollStudentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const selectedPackageId = document.getElementById('packageId').value;
+            const selectedPackage = allPackages.find(p => p.id === selectedPackageId);
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                nic: document.getElementById('nic').value,
+                dateOfBirth: document.getElementById('dateOfBirth').value || null,
+                address: document.getElementById('address').value,
+                medicalNotes: document.getElementById('medicalNotes').value || null,
+                username: document.getElementById('stdUsername').value,
+                password: document.getElementById('stdPassword').value,
+                packageId: selectedPackageId,
+                licenseCategories: Array.from(document.querySelectorAll('.std-cat-cb:checked')).map(cb => cb.value),
+                trainingPhase: 'REGISTRATION',
+                status: 'ACTIVE',
+                role: 'STUDENT',
+                enrolledDate: new Date().toISOString()
+            };
+
+            try {
+                await api.createStudent(formData);
+                bootstrap.Modal.getInstance(document.getElementById('addStudentModal')).hide();
+                document.getElementById('enrollStudentForm').reset();
+                await loadStudents();
+            } catch (error) {
+                console.error('Enrollment error:', error);
+                alert('Error enrolling student: ' + error.message);
+            }
+        });
+
+        // Helper: normalize any date value to YYYY-MM-DD for <input type="date">
+        function toDateInputValue(val) {
+            if (!val) return '';
+            // If already YYYY-MM-DD, return as-is
+            if (/^\d{4}-\d{2}-\d{2}$/.test(val)) return val;
+            // Otherwise parse and format
+            const d = new Date(val);
+            if (isNaN(d.getTime())) return '';
+            return d.toISOString().split('T')[0];
+        }
+
+        async function editStudent(id) {
+            try {
+                const student = await api.getStudentById(id);
+                document.getElementById('editStudentId').value = student.id;
+                document.getElementById('editFullName').value = student.fullName || '';
+                document.getElementById('editEmail').value = student.email || '';
+                document.getElementById('editPhone').value = student.phone || '';
+                document.getElementById('editNic').value = student.nic || '';
+                document.getElementById('editAddress').value = student.address || '';
+                document.getElementById('editDateOfBirth').value = toDateInputValue(student.dateOfBirth);
+                document.getElementById('editMedicalNotes').value = student.medicalNotes || '';
+                document.getElementById('editStatus').value = student.status || 'ACTIVE';
+
+                const pkgSelect = document.getElementById('editPackageId');
+                pkgSelect.innerHTML = '<option value="">Select Package...</option>';
+                allPackages.forEach(p => {
+                    pkgSelect.innerHTML += `<option value="${p.id}" ${p.id === student.packageId ? 'selected' : ''}>${p.name} ($${p.price})</option>`;
+                });
+                
+                document.querySelectorAll('.edit-std-cat-cb').forEach(cb => {
+                    cb.checked = student.licenseCategories && student.licenseCategories.includes(cb.value);
+                });
+                updateDropdownText('edit-std-cat-cb', 'editStdLicenseCategoryBtn');
+
+                new bootstrap.Modal(document.getElementById('editStudentModal')).show();
+            } catch (error) {
+                console.error('Error fetching student:', error);
+                alert('Error fetching student details: ' + error.message);
+            }
+        }
+
+        document.getElementById('editStudentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editStudentId').value;
+
+            try {
+                const student = await api.getStudentById(id);
+                student.fullName = document.getElementById('editFullName').value;
+                student.email = document.getElementById('editEmail').value;
+                student.phone = document.getElementById('editPhone').value;
+                student.nic = document.getElementById('editNic').value;
+                student.dateOfBirth = document.getElementById('editDateOfBirth').value || null;
+                student.address = document.getElementById('editAddress').value;
+                student.medicalNotes = document.getElementById('editMedicalNotes').value || null;
+                student.packageId = document.getElementById('editPackageId').value;
+                student.status = document.getElementById('editStatus').value;
+                student.licenseCategories = Array.from(document.querySelectorAll('.edit-std-cat-cb:checked')).map(cb => cb.value);
+
+                await api.updateStudent(id, student);
+                bootstrap.Modal.getInstance(document.getElementById('editStudentModal')).hide();
+                loadStudents();
+            } catch (error) {
+                console.error('Update error:', error);
+                alert('Error updating student: ' + error.message);
+            }
+        });
+
+        function openProgressModal(id, currentPhase) {
+            document.getElementById('updStudentId').value = id;
+            document.getElementById('updPhase').value = currentPhase || 'REGISTRATION';
+            new bootstrap.Modal(document.getElementById('updateProgressModal')).show();
+        }
+
+        document.getElementById('updateProgressForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('updStudentId').value;
+            const newPhase = document.getElementById('updPhase').value;
+
+            // Need to fetch full student first to update
+            try {
+                const student = await api.getStudentById(id);
+                student.trainingPhase = newPhase;
+                if (newPhase === 'LICENSED') student.status = 'COMPLETED';
+
+                await api.updateStudent(id, student);
+                bootstrap.Modal.getInstance(document.getElementById('updateProgressModal')).hide();
+                loadStudents();
+            } catch (err) {
+                alert('Error updating progress');
+            }
+        });
+
+        document.getElementById('studentSearch').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const filtered = allStudents.filter(s =>
+                s.fullName.toLowerCase().includes(query) ||
+                s.email.toLowerCase().includes(query) ||
+                s.nic.toLowerCase().includes(query)
+            );
+            renderStudents(filtered);
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initSidebar('students');
+            
+            // Reset modal scroll and focus first input
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('show.bs.modal', function () {
+                    const scrollContainer = this.querySelector('.custom-scrollbar');
+                    if (scrollContainer) scrollContainer.scrollTop = 0;
+                });
+                modal.addEventListener('shown.bs.modal', function () {
+                    const firstInput = this.querySelector('input:not([type="hidden"]), textarea, select');
+                    if (firstInput) firstInput.focus();
+                });
+            });
+
+            loadStudents();
+
+            const addModal = document.getElementById('addStudentModal');
+            if (addModal) {
+                addModal.addEventListener('shown.bs.modal', function () {
+                    const scrollContainer = this.querySelector('.custom-scrollbar');
+                    if (scrollContainer) scrollContainer.scrollTop = 0;
+                    document.getElementById('fullName').focus();
+                });
+            }
+
+            const editModal = document.getElementById('editStudentModal');
+            if (editModal) {
+                editModal.addEventListener('shown.bs.modal', function () {
+                    const scrollContainer = this.querySelector('.custom-scrollbar');
+                    if (scrollContainer) scrollContainer.scrollTop = 0;
+                    document.getElementById('editFullName').focus();
+                });
+            }
+
+            // Handle Quick Action from Dashboard
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('action') === 'add') {
+                new bootstrap.Modal(document.getElementById('addStudentModal')).show();
+            }
+        });
+
+        document.getElementById('addStudentBtn').addEventListener('click', () => {
+            document.getElementById('enrollStudentForm').reset();
+            document.querySelectorAll('.std-cat-cb').forEach(cb => cb.checked = false);
+            updateDropdownText('std-cat-cb', 'stdLicenseCategoryBtn');
+            if (allPackages.length === 0) {
+                alert('Please add a Course Package first!');
+            } else {
+                new bootstrap.Modal(document.getElementById('addStudentModal')).show();
+            }
+        });
+        
+        function updateDropdownText(checkboxClass, btnId) {
+            const checkedBoxes = document.querySelectorAll(`.${checkboxClass}:checked`);
+            const btn = document.getElementById(btnId);
+            if (checkedBoxes.length === 0) {
+                btn.textContent = 'Select Categories';
+            } else if (checkedBoxes.length === 1) {
+                btn.textContent = checkedBoxes[0].nextElementSibling.textContent;
+            } else {
+                btn.textContent = `${checkedBoxes.length} categories selected`;
+            }
+        }
+
+        document.querySelectorAll('.std-cat-cb').forEach(cb => {
+            cb.addEventListener('change', () => updateDropdownText('std-cat-cb', 'stdLicenseCategoryBtn'));
+        });
+        
+        document.querySelectorAll('.edit-std-cat-cb').forEach(cb => {
+            cb.addEventListener('change', () => updateDropdownText('edit-std-cat-cb', 'editStdLicenseCategoryBtn'));
+        });
+
+        document.getElementById('packageId').addEventListener('change', (e) => {
+            const pkg = allPackages.find(p => p.id === e.target.value);
+            if (pkg && pkg.licenseCategories) {
+                document.querySelectorAll('.std-cat-cb').forEach(cb => {
+                    cb.checked = pkg.licenseCategories.includes(cb.value);
+                });
+                updateDropdownText('std-cat-cb', 'stdLicenseCategoryBtn');
+            }
+        });
+        
+        document.getElementById('editPackageId').addEventListener('change', (e) => {
+            const pkg = allPackages.find(p => p.id === e.target.value);
+            if (pkg && pkg.licenseCategories) {
+                document.querySelectorAll('.edit-std-cat-cb').forEach(cb => {
+                    cb.checked = pkg.licenseCategories.includes(cb.value);
+                });
+                updateDropdownText('edit-std-cat-cb', 'editStdLicenseCategoryBtn');
+            }
+        });
+    </script>
+</body>
+
+</html>
