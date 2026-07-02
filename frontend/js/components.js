@@ -72,6 +72,10 @@ function initSidebar(activePage) {
                 <i data-lucide="car" size="18"></i>
                 <span>Vehicles</span>
             </a>
+            <a href="payments.html" class="sidebar-item ${activePage === 'payments' ? 'active' : ''}">
+                <i data-lucide="banknote" size="18"></i>
+                <span>Payments</span>
+            </a>
         `;
     } else if (isStudent) {
         navItems += `

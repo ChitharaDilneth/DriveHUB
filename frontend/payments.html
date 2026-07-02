@@ -228,7 +228,7 @@
 
                     <!-- Action Buttons -->
                     <div class="d-flex gap-3">
-                        <button type="button" class="btn-modern btn-outline-danger flex-grow-1 py-3 d-flex align-items-center justify-content-center gap-2" onclick="confirmRejectPayment()">
+                        <button type="button" class="btn-modern flex-grow-1 py-3 d-flex align-items-center justify-content-center gap-2" style="background:linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.2);" onclick="confirmRejectPayment()">
                             <i data-lucide="x-circle" size="18"></i> Reject
                         </button>
                         <button type="button" class="btn-modern btn-primary-modern flex-grow-1 py-3 d-flex align-items-center justify-content-center gap-2" style="background:linear-gradient(135deg,#22c55e,#16a34a);" onclick="confirmApprovePayment()">
@@ -343,7 +343,7 @@
                                     <button class="btn btn-sm btn-success px-3 py-1 text-xs rounded-pill d-flex align-items-center" onclick="event.stopPropagation(); approvePayment('${p.id}')">
                                         <i data-lucide="check-circle" size="14" class="me-1"></i> Approve
                                     </button>
-                                    <button class="btn btn-sm btn-outline-danger px-3 py-1 text-xs rounded-pill d-flex align-items-center" onclick="event.stopPropagation(); rejectPayment('${p.id}')">
+                                    <button class="btn btn-sm btn-rose-500 px-3 py-1 text-xs rounded-pill d-flex align-items-center" onclick="event.stopPropagation(); rejectPayment('${p.id}')">
                                         <i data-lucide="x-circle" size="14" class="me-1"></i> Reject
                                     </button>
                                 ` : `
