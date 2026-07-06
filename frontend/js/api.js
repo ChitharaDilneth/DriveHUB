@@ -1,4 +1,8 @@
-const API_BASE = 'http://localhost:8080/api';
+// Detect if running locally or in production
+const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const API_BASE = isLocal 
+    ? 'http://localhost:8080/api' 
+    : 'https://YOUR-BACKEND-DEPLOYED-URL.com/api'; // TODO: Replace with your actual production backend URL
 
 const getAuthHeaders = () => {
     const token = localStorage.getItem('token');
